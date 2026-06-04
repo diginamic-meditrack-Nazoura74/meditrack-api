@@ -11,7 +11,13 @@ on:
         description: "Whether to run tests"
         type: boolean
         default: true
-    secrets: inherit
+    secrets:
+      STAGING_API_KEY:
+        description: "Staging API key"
+        required: false
+      STAGING_DATABASE_URL:
+        description: "Staging database URL"
+        required: false
 
 jobs:
   ci:
