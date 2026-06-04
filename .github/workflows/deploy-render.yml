@@ -8,8 +8,21 @@ jobs:
   deploy:
     name: Deploy to Render
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Bundle server artifact
+        run: zip -r dist-server.zip src server.js package.json package-lock.json
+
+      - name: Upload server artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-server
+          path: dist-server.zip
+
       - name: Deploy to Render
         run: |
           curl -s -X POST \
