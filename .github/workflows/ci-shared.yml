@@ -1,0 +1,41 @@
+name: CI Shared
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: "Node.js version to use"
+        type: string
+        default: "20"
+      run-tests:
+        description: "Whether to run tests"
+        type: boolean
+        default: true
+    secrets:
+      inherit: true
+
+jobs:
+  ci:
+    name: CI (Node ${{ inputs.node-version }})
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ inputs.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        if: ${{ inputs.run-tests }}
+        run: npm test
+
+      - name: Print staging key (masked)
+        run: echo "STAGING_API_KEY=${{ secrets.STAGING_API_KEY }}"
