@@ -66,3 +66,4 @@ Un middleware `requireAuth` (Bearer token) est fourni dans `src/middleware/auth.
 ## Workflows GitHub Actions
 
 Le dossier `.github/workflows/` est vide (un simple `.gitkeep`). **Les workflows GitHub Actions sont a creer par l'apprenant** dans `.github/workflows/`.
+
