@@ -11,8 +11,7 @@ on:
         description: "Whether to run tests"
         type: boolean
         default: true
-    secrets:
-      inherit: true
+    secrets: inherit
 
 jobs:
   ci:
