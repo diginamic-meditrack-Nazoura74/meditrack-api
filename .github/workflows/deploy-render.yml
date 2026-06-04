@@ -24,7 +24,7 @@ jobs:
           path: dist-server.zip
 
       - name: Deploy to Render
-        uses: johnbeynon/render-deploy-action@v0.0.8
+        uses: johnbeynon/render-deploy-action@v0.0.9
         with:
           service-id: srv-d8gm54og4nts739qt7gg
           api-key: ${{ secrets.RENDER_API_KEY }}
